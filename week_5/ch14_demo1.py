@@ -40,4 +40,3 @@ print(extension)
 f.close()
 
 
-print(sum([]))
