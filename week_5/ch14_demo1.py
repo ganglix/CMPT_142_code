@@ -38,3 +38,6 @@ print(extension)
 
 # 4 close the file
 f.close()
+
+
+print(sum([]))
