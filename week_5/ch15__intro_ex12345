@@ -131,6 +131,6 @@ Ex 5 signed magnitude
 
 
 What about these two "signed" binary numbers:
-0b10000000    -0
+0b10000000    -0 (in real world computer science, it is handled differently, as "overflow")
 0b00000000    +0
 
