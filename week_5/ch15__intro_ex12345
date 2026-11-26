@@ -2,34 +2,41 @@ There are 10 types of people in this world, those who
 understand binary and those who don't.
 
 
-number:
-numeral:
-
-
-
+number: pure, abstract quantity
+numeral: man-made, symbols use to record the quantity, following certain rules
 
                                                                                 use decimal rule of expression
 quantity   numeral(decimal, arabic number)    numeral(binary, arabic number)    to describe the quantity(number)
+.          1                                  1                                 one
+..         2                                  10                                two
+...        3                                  11                                three
+....       4                                  100                               four
 
 
 
-
-Decimal
-
-
-
-
-Binary
+Decimal: base is 10
+0~9
+place   3       2       1       0
+        10^3    10^2    10^1    10^0
+        1000    100     10      1
 
 
-
-
+Binary base is 2
+0, 1
+place   3       2       1       0
+        2^3     2^2     2^1     2^0
+        8       4       2       1
 
 
 Ex 1
 Binary to Decimal
 0b1001
 
+place   3       2       1       0
+        2^3     2^2     2^1     2^0
+        1       0       0       1
+        --------------------------
+quantity 8    + 0   +   0   +    1  =  9 (described in decimal)
 
 
 
@@ -56,9 +63,13 @@ else :
 
 convert 19 to binary
         x       r       b
-
-
-
+        19 % 2 =1       '1'
+ 19//2= 9  % 2 =1      '11'
+ 9//2 = 4  % 2 =0     '011'
+ 4//2 = 2  % 2 =0    '0011'
+ 2//2 = 1  % 2 =1   '10011'
+ 1//2 = 0  (x is not > 0, so stop while loop)
+return '10011'
 
 
 Ex 3
@@ -66,8 +77,9 @@ Binary addition
 
             1   0   1   1   0
         +           1   0   1
+carry           1
         ------------------------
-
+            1   1   0   1   1
 
 
 Ex 4
@@ -76,20 +88,36 @@ Binary multiplication
                                     1    0    1    1    0
                                 x   1    0    1    1    1
                                 -------------------------
-
-
-
-
+                                    1    0    1    1    0
+                               1    0    1    1    0
+                          1    0    1    1    0
+                     0    0    0    0    0
+                1    0    1    1    0
+     carry           1    1    1    1    1
+     -------------------------------------------------------
+                1    1    1    1    1    1    0    1    0
 
 Bonus ex
 Binary division
 
-
+                  1   1   0   0 . 1
             -------------------
-    1   0   ) 1   1   0   0   1
-
-
-
+    1   0   ) 1   1   0   0   1 .
+              1   0
+              -----
+                  1   0
+                  1   0
+                  -----
+                      0   0
+                      0   0
+                      -----
+                          0   1
+                          0   0
+                          -----
+                              1 . 0
+                              1 . 0
+                              -----
+                                  0
 
 
 
@@ -97,12 +125,12 @@ Binary division
 Ex 5 signed magnitude
 
 
-0b00001010
-0b10010010
+0b00001010    + 1010
+0b10010010    - 10010
 
 
 
 What about these two "signed" binary numbers:
-0b10000000
-0b00000000
+0b10000000    -0
+0b00000000    +0
 

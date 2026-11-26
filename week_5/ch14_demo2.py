@@ -19,3 +19,22 @@ books = [
     {"title": "Pride and Prejudice", "author": "Jane Austen",
      "year_published": 1813}
 ]
+
+
+# create a text file and open it
+f = open('my_books.txt', 'w')   # w is for write mode (it overwrites existing file)
+                                # a is for appending data to existing file
+
+# extract records from the list of dict,
+# write each record to a line in the text file
+for book in books:
+    # each book is a dict, prepare the line to be written
+    # line = book['title'] + ',' + book['author'] + ',' + str(book['year_published'])
+    line = ','.join([book['title'], book['author'], str(book['year_published'])])
+
+# between each line, we need to tell computer to "enter/return" to a new line
+    f.write(line)
+    f.write('\n')   # enter/ return to a newline
+
+# save and close the file
+f.close()    # save and close

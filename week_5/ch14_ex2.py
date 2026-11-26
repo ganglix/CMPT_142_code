@@ -18,34 +18,46 @@ inventory = [
      "cost": 100, "weight": 0.4, "stock": 3},
 ]
 
+# # create a file
+# f = open('inventory.txt', 'w')
+#
+# # prepare each line to write: name,desc,cost,weight,(stock)
+# for item in inventory:
+#     line_to_write = ','.join([
+#     item['name'],
+#     item['desc'],
+#     str(item['cost']),
+#     str(item['weight']),
+#     # str(item['stock'])
+#     ])
+#     # for 'stock', we need to check if the key stock is there
+#     if 'stock' in item:
+#         line_to_write += ',' + str(item['stock'])
+#     else:
+#         line_to_write += ','
+#     f.write(line_to_write)
+#     f.write('\n')
+#
+#     # save and close
+#f.close()
+
+
+# use .get() method to handle 'stock' when this key is not in the dict
 # create a file
 f = open('inventory.txt', 'w')
 
-# get the item information
-for item in inventory:   # item is a diction
-    # prepare the line of information to be written to a file
-    # all info except for stock
-    line_to_write = ','.join([ item['name'], item['desc'], str(item['cost']), str(item['weight']), ''])
-
-    # handle stock
-    if "stock" in item:
-        line_to_write += str(item['stock'])
+# prepare each line to write: name,desc,cost,weight,(stock)
+for item in inventory:
+    line_to_write = ','.join([
+    item.get('name', ''),
+    item.get('desc', ''),
+    str(item.get('cost', '')),
+    str(item.get('weight','')),
+    str(item.get('stock',''))
+    ])
 
     f.write(line_to_write)
-    f.write("\n")
+    f.write('\n')
 
+# save and close, after the loop is done
 f.close()
-
-
-#  out of scope
-with open("inventory.txt", "w") as f:
-    for item in inventory:
-        line_to_write = ','.join([ item.get('name', ''),
-                                   item.get('desc', ''),
-                                   str(item.get('cost', '')),
-                                   str(item.get('weight', '')),
-                                   str(item.get('stock', ''))])  # return 'stock' value,
-                                                                 # if stock is not an available key
-                                                                 # return ''
-        f.write(line_to_write)
-        f.write("\n")
