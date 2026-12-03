@@ -28,10 +28,12 @@ def binary_membership_search(C, target_key, start, end):
     return :        true if S contains an item whose search key
     matches the target , false otherwise
     """
+    # base case: emtpy slice
     if end < start:
         return False
     if end == start and start >= len(C):
         return False
+    # recursive case
     mid = (start + end) // 2
 
     if C[mid] == target_key:
@@ -44,7 +46,7 @@ def binary_membership_search(C, target_key, start, end):
 
 # search parameters
 n_data = int(1e8)  # number of data items in array (default 100 Million)
-targetKey = 0  # target key to search for
+targetKey = 9999999  # target key to search for
 
 # construct list of ints 0 to n_data-1 to search
 t_start = time.time()

@@ -4,7 +4,8 @@
 import random as random
 import matplotlib.pyplot as plt
 import time as time
-
+from ch18_ex2_mergeSort import merge_sort
+from ch18_ex4_quickSort import quick_sort
 
 def time_sorts( seq ):
     """
@@ -62,7 +63,7 @@ def sorting_by_size(n_data):
     return times
 
 data = {}
-sizes = [50*i for i in range(1,20)]
+sizes = [50*i for i in range(1,200)]
 for scale in sizes:
     data[scale] = sorting_by_size(scale)
 
