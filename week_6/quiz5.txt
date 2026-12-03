@@ -1,2 +1,8 @@
-Define a FUNCTION that accepts a list of strings. The function should RETURN a
-count indicating HOW MANY of those strings START with the letter "j".
+SAMPLE Quiz:
+
+Define a FUNCTION that accepts a list of strings. The function should RETURN a count indicating HOW MANY of those strings START with the letter "j".
+
+Today's challenge:
+Define a FUNCTION that accepts a string. The function should RETURN a dictionary summarizing the counts of each vowel letters. 
+
+example: INPUT: "an apple" RETURN {'a':2, 'e':1}

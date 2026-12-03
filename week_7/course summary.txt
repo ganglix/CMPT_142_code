@@ -68,7 +68,7 @@ Files                              format, txt, csv                     write co
 
 Binary Numbers                     0bxxxxxx                             conversion decimal <-> binary
                                    signed magnitude representation      calculation + - * / practice
-                                   bit                                  int8(signed) _ _______ 127
+                                   bit                                  int8(signed) ________ 127
 
 
 Week 6
@@ -86,7 +86,7 @@ Searching                          membership, retrieval (look-up)      apply th
 
 Week 7
 ------
-Sorting                                   merge sort                           draw recursion tree (diagram) divide and conquer
+Sorting                            merge sort                           draw recursion tree (diagram) divide and conquer
                                    quick sort                           code up in recursive functions
                                    sort algorithm efficiency
 
