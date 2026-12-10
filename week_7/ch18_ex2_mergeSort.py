@@ -31,4 +31,16 @@ def merge_sort(S):
     :param S: a list to be sorted
     :return: sorted list
     """
+    # base case
+    if len(S) < 2:
+        return S
+    else:
+        # recursive case
+        left = S[0: len(S) // 2]  # round down because len(S)//2 is not included
+        right = S[len(S) // 2:]
+        left_sorted = merge_sort(left)
+        right_sorted = merge_sort(right)
+        return merge(left_sorted, right_sorted)
 
+
+# print(merge_sort([5,4,3,2,1]))

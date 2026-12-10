@@ -19,8 +19,31 @@ def quick_sort(S):
     :param S: a list to be sorted
     :return: sorted list
     """
+    # base case
+    if len(S) < 2:
+        return S
+    else:
+        # recursive case
+        pivot = S[-1] # e.g. the last item of S
+        # L = [item for item in S if item < pivot]   # list comprehension iterates the list three times, not efficient
+        # G = [item for item in S if item > pivot]
+        # E = [item for item in S if item == pivot]
+        L = []
+        G = []
+        E = []
+        for item in S:
+            if item < pivot:
+                L.append(item)
+            elif item > pivot:
+                G.append(item)
+            else:
+                E.append(item)
 
+        # recursively solve the sub -problems of sorting L and G
+        L_sorted = quick_sort(L)
+        G_sorted = quick_sort(G)
 
+        return L_sorted + E + G_sorted # (where + represents concatenation)
 
-
+# print(quick_sort([5, 4, 3, 2, 1]))
 
