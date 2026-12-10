@@ -63,7 +63,7 @@ def sorting_by_size(n_data):
     return times
 
 data = {}
-sizes = [50*i for i in range(1,200)]
+sizes = [50*i for i in range(1,20)]
 for scale in sizes:
     data[scale] = sorting_by_size(scale)
 
